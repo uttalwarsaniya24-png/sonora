@@ -1,6 +1,7 @@
 /* ============================================================
    SONORA — PLAY ANYTHING (Spotify search + official Spotify player)
-   - Searches Spotify's catalogue with YOUR Spotify login (Web API)
+   - Anyone can search: visitors use SONORA's server search (no login);
+     people who connected their own Spotify search with their account
    - Plays the chosen song in Spotify's official embedded player
      (full songs when you're logged in to Spotify Premium in this
       browser, otherwise Spotify's short previews)
@@ -13,6 +14,19 @@
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const toast = (m) => (window.sonoraToast || console.log)(m);
   const SP = () => window.SonoraSpotify;
+  const ENV = (import.meta && import.meta.env) || globalThis.__SONORA_TEST_ENV__ || {};
+  const SEARCH_URL = ENV.VITE_SUPABASE_URL ? `${ENV.VITE_SUPABASE_URL.replace(/\/$/, "")}/functions/v1/spotify-search` : "";
+
+  // Public search through SONORA's server (the Spotify secret stays on the server)
+  async function publicSearch(q) {
+    const r = await fetch(`${SEARCH_URL}?q=${encodeURIComponent(q)}`, {
+      headers: { apikey: ENV.VITE_SUPABASE_ANON_KEY || "", Authorization: `Bearer ${ENV.VITE_SUPABASE_ANON_KEY || ""}` },
+    });
+    let body = {}; try { body = await r.json(); } catch {}
+    if (!r.ok) { const e = new Error(body.error || `error ${r.status}`); e.status = r.status; e.friendly = body.error; throw e; }
+    return body;
+  }
+  const canSearch = () => (SP() && SP().isConnected()) || !!SEARCH_URL;
   const status = $("#anyStatus"), results = $("#anyResults"), input = $("#anyInput");
   const mmss = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}`;
 
@@ -30,11 +44,12 @@
   // ---------- Search ----------
   async function search(q) {
     q = (q || "").trim(); if (!q) return;
-    if (!SP() || !SP().isConnected()) { notConnected(); return; }
+    if (!canSearch()) { notConnected(); return; }
+    const mine = SP() && SP().isConnected();
     status.textContent = `Searching Spotify for “${q}”…`;
     results.innerHTML = Array.from({ length: 5 }, () => `<li class="sk"></li>`).join("");
     try {
-      const data = await SP().api(`/search?type=track&limit=10&q=${encodeURIComponent(q)}`);
+      const data = mine ? await SP().api(`/search?type=track&limit=10&q=${encodeURIComponent(q)}`) : await publicSearch(q);
       const items = data.tracks?.items || [];
       if (!items.length) { results.innerHTML = ""; status.textContent = `No songs found for “${q}”. Try another spelling.`; return; }
       status.innerHTML = `${items.length} songs from Spotify for “${esc(q)}” · click ▶ to play`;
@@ -51,8 +66,8 @@
       }).join("");
     } catch (e) {
       results.innerHTML = "";
-      if (e.status === 401) notConnected();
-      else status.textContent = `Spotify search didn't work (${e.message}). Try again in a moment.`;
+      if (mine && e.status === 401) notConnected();
+      else status.textContent = e.friendly || `Spotify search didn't work (${e.message}). Try again in a moment.`;
     }
   }
 
@@ -105,6 +120,7 @@
   // Initial status
   function initStatus() {
     if (SP()?.isConnected()) status.textContent = "Spotify connected — search anything.";
+    else if (SEARCH_URL) status.textContent = "Search any song and press ▶. Full songs play if you're logged in to Spotify in this browser; otherwise Spotify plays a short preview.";
     else notConnected();
   }
   document.addEventListener("sonora:spotify", initStatus);
