@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONORA — Tune your frequency</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/style.css" />
+  <link rel="stylesheet" href="/src/styles/auth.css" />
+  <link rel="icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#0e0e0e" />
+</head>
+<body>
+  <main class="onb">
+    <div class="holo" aria-hidden="true"></div>
+    <div class="onb-top">
+      <a href="/" class="wordmark">SONORA</a>
+      <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <span class="mono small" id="stepLabel">Step 1 of 4</span>
+    </div>
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden style="max-width:1000px;margin:0 auto 20px"></div>
+
+    <!-- 1. NAME -->
+    <section class="onb-step" data-step="1" aria-labelledby="h1">
+      <h1 id="h1">Who's <span class="outline">listening?</span></h1>
+      <div class="field" style="max-width:520px"><label for="obUser">Username</label><input id="obUser" maxlength="24" autocomplete="username" aria-describedby="obUserHint" /><span class="hint" id="obUserHint"></span></div>
+      <div class="field" style="max-width:520px"><label for="obName">Name (optional)</label><input id="obName" maxlength="80" autocomplete="name" /></div>
+      <div class="onb-nav"><span></span><button class="btn btn-primary" data-next>Next →</button></div>
+    </section>
+
+    <!-- 2. GENRES -->
+    <section class="onb-step" data-step="2" aria-labelledby="h2" hidden>
+      <h1 id="h2">Pick your <span class="outline">genres</span></h1>
+      <p class="pick-count" id="genreCount">Choose 1–10</p>
+      <div class="pick-grid" id="genreGrid"><span class="empty-state">Loading genres…</span></div>
+      <div class="onb-nav"><button class="btn btn-ghost" data-prev>← Back</button><button class="btn btn-primary" data-next>Next →</button></div>
+    </section>
+
+    <!-- 3. ARTISTS -->
+    <section class="onb-step" data-step="3" aria-labelledby="h3" hidden>
+      <h1 id="h3">Artists you <span class="outline">love</span></h1>
+      <div class="artist-search field"><label for="obArtistQ" class="sr-only" style="position:absolute;left:-9999px">Search artists</label><input id="obArtistQ" placeholder="Search artists…" autocomplete="off" /></div>
+      <p class="pick-count" id="artistCount">Optional · up to 20</p>
+      <div class="pick-grid" id="artistGrid"><span class="empty-state">Loading artists…</span></div>
+      <p class="small-print">Can't find someone? The SONORA catalogue is growing — you can add more artists later.</p>
+      <div class="onb-nav"><button class="btn btn-ghost" data-prev>← Back</button><button class="btn btn-primary" data-next>Next →</button></div>
+    </section>
+
+    <!-- 4. PROFILE -->
+    <section class="onb-step" data-step="4" aria-labelledby="h4" hidden>
+      <h1 id="h4">Your <span class="outline">sound</span>, your face</h1>
+      <div class="avatar-row">
+        <div class="avatar-preview" id="avPreview" aria-hidden="true">?</div>
+        <div class="field">
+          <label for="obAvatar">Profile picture (JPG, PNG or WebP · max 2 MB)</label>
+          <input id="obAvatar" type="file" accept="image/jpeg,image/png,image/webp" />
+          <div class="upload-bar" aria-hidden="true"><i id="avBar"></i></div>
+          <span class="hint" id="avHint"></span>
+        </div>
+      </div>
+      <div class="field"><label for="obBio">Bio</label><textarea id="obBio" maxlength="280" placeholder="Late-night Radiohead, monsoon Arijit, always a crate in hand…"></textarea><span class="hint" id="bioCount">0 / 280</span></div>
+      <div class="field" style="max-width:520px"><label for="obLoc">Location (optional — city or country)</label><input id="obLoc" maxlength="80" autocomplete="address-level2" /></div>
+      <label class="toggle"><input type="checkbox" id="obDiscover" checked /><span><b>Show me in Global Frequency</b> — people with similar taste can find me.</span></label>
+      <label class="toggle"><input type="checkbox" id="obPrivate" /><span><b>Private profile</b> — hide my music taste, collections and follow lists. (Private profiles can't be followed for now.)</span></label>
+      <div class="onb-nav"><button class="btn btn-ghost" data-prev>← Back</button><button class="btn btn-primary" id="finish">Finish ✺</button></div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/onboarding.js"></script>
+</body>
+</html>

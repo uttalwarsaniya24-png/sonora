@@ -1,0 +1,15 @@
+# dependencies & builds
+node_modules/
+dist/
+.vercel/
+
+# secrets — never commit these
+.env
+.env.*
+!.env.example
+supabase/.temp/
+
+# system
+.DS_Store
+Thumbs.db
+*.log

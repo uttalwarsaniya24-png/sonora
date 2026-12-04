@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONORA — Log in or join</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/style.css" />
+  <link rel="stylesheet" href="/src/styles/auth.css" />
+  <link rel="icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#0e0e0e" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-art" aria-hidden="true">
+      <div class="holo"></div>
+      <div class="auth-disc"></div>
+      <a href="/" class="wordmark" tabindex="-1">SONORA</a>
+      <div><p class="auth-tag">Connect through music.</p><p class="auth-word">SONORA</p></div>
+      <p class="mono small muted">Discover people through sound</p>
+    </section>
+
+    <section class="auth-panel">
+      <a href="/" class="back-home">← Back to SONORA</a>
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button role="tab" id="tabIn" aria-selected="true" data-mode="in">Log in</button>
+        <button role="tab" id="tabUp" aria-selected="false" data-mode="up">Join</button>
+      </div>
+
+      <h1 id="authTitle">Welcome <span class="accent">back</span></h1>
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+      <!-- LOG IN -->
+      <form class="auth-form" id="formIn" novalidate>
+        <div class="field"><label for="inEmail">Email</label><input id="inEmail" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="inPw">Password</label>
+          <div class="pw-wrap"><input id="inPw" type="password" autocomplete="current-password" required /><button type="button" data-toggle="inPw" aria-label="Show password">Show</button></div></div>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <button class="link-btn" type="button" id="toForgot">Forgot your password?</button>
+      </form>
+
+      <!-- JOIN -->
+      <form class="auth-form" id="formUp" novalidate hidden>
+        <div class="field"><label for="upUser">Username</label><input id="upUser" autocomplete="username" maxlength="24" required aria-describedby="upUserHint" /><span class="hint" id="upUserHint">3–24 lowercase letters, numbers or _</span></div>
+        <div class="field"><label for="upEmail">Email</label><input id="upEmail" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="upPw">Password</label>
+          <div class="pw-wrap"><input id="upPw" type="password" autocomplete="new-password" minlength="8" required aria-describedby="upPwHint" /><button type="button" data-toggle="upPw" aria-label="Show password">Show</button></div>
+          <span class="hint" id="upPwHint">At least 8 characters, with letters and numbers</span></div>
+        <label class="toggle"><input type="checkbox" id="upAge" required /><span>I'm 16 or older and agree to SONORA's community rules (Terms &amp; Privacy pages coming before public launch).</span></label>
+        <button class="btn btn-primary" type="submit">Create account</button>
+      </form>
+
+      <!-- FORGOT -->
+      <form class="auth-form" id="formForgot" novalidate hidden>
+        <p class="muted">Enter your email and we'll send you a link to choose a new password.</p>
+        <div class="field"><label for="fgEmail">Email</label><input id="fgEmail" type="email" autocomplete="email" required /></div>
+        <button class="btn btn-primary" type="submit">Send reset link</button>
+        <button class="link-btn" type="button" data-back>Back to log in</button>
+      </form>
+
+      <!-- NEW PASSWORD (after clicking the email link) -->
+      <form class="auth-form" id="formReset" novalidate hidden>
+        <div class="field"><label for="rsPw">New password</label>
+          <div class="pw-wrap"><input id="rsPw" type="password" autocomplete="new-password" minlength="8" required /><button type="button" data-toggle="rsPw" aria-label="Show password">Show</button></div></div>
+        <button class="btn btn-primary" type="submit">Save new password</button>
+      </form>
+
+      <p class="small-print">SONORA uses Supabase for secure sign-in. We never see your password.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/account.js"></script>
+</body>
+</html>

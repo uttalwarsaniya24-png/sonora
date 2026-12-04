@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONORA — Your world. Your sound.</title>
+  <meta name="description" content="SONORA — a global music discovery and community platform (prototype with demo content)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/style.css" />
+  <link rel="stylesheet" href="/src/styles/auth.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <!-- ========== OVERLAYS ========== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-disc"></div>
+    <div class="pre-word" id="preWord">SONORA</div>
+    <div class="pre-count mono" id="preCount">000</div>
+  </div>
+  <div class="curtain" id="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+  <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav" id="top">
+    <a href="#hero" class="wordmark" data-brand>SONORA</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#play">Play</a>
+      <a href="#shelf">Shelf</a>
+      <a href="#genres">Genres</a>
+      <a href="#archive">Favourites</a>
+      <a href="#global">Community</a>
+      <a href="#radar">Radar</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="openSearch" aria-label="Search the site (press /)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="pill-btn" id="spotifyBtn" aria-label="Connect Spotify">Spotify</button>
+      <div class="acct-wrap" id="acctWrap"></div>
+      <a href="#mysound" class="avatar" aria-label="My Sound — your crate"><span id="crateCount">0</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#play">Play</a><a href="#shelf">Shelf</a><a href="#genres">Genres</a><a href="#archive">Favourites</a><a href="#global">Community</a><a href="#radar">Radar</a><a href="#mysound">My Sound</a><a href="/account.html" id="mobileAcct">Log in</a>
+  </div>
+
+  <main>
+    <!-- ========== HERO: VINYL / SONORA split around a spinning splatter record ========== -->
+    <section class="hero" id="hero">
+      <canvas class="liquid" id="liquid" aria-hidden="true"></canvas>
+      <svg class="contours" id="contours" aria-hidden="true"></svg>
+      <div class="hero-grid">
+        <h1 class="hero-word top" aria-label="SONORA — your world, your sound"><span>SON</span><span>ORA</span></h1>
+        <div class="hero-side left"><span class="side-big">YOUR WORLD.</span><span class="mono small">Each record chosen for how it makes you feel.</span></div>
+        <div class="hero-disc-wrap" id="heroDiscWrap">
+          <div class="hero-disc" id="heroDisc"><div class="hero-label"><span data-brand>SONORA</span><i></i></div></div>
+          <div class="hero-sleeve"></div>
+        </div>
+        <div class="hero-side right"><span class="side-big">YOUR SOUND.</span><span class="mono small">Discover sounds. Collect moments. Find your people.</span></div>
+        <div class="hero-word bottom" aria-hidden="true">COLLECTION</div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#play" class="btn btn-primary">Play anything <span aria-hidden="true">↗</span></a>
+        <a href="#shelf" class="btn btn-ghost">Explore the universe</a>
+      </div>
+      <div class="ticker" aria-label="Music culture ticker"><div class="ticker-track" id="ticker"></div></div>
+    </section>
+
+    <!-- ========== PLAY ANYTHING (Spotify) ========== -->
+    <section class="play scene" id="play">
+      <div class="holo" aria-hidden="true"></div>
+      <div class="head">
+        <span class="mono idx">01 / PLAY ANYTHING</span>
+        <h2 class="display">Search<br /><span class="outline">every song</span></h2>
+        <p class="lede">Bollywood, indie, rock, anything on Spotify. Search it, press play, and it plays right here.</p>
+      </div>
+      <form class="any-search" id="anyForm" role="search">
+        <input id="anyInput" type="search" placeholder="Search any song…" autocomplete="off" aria-label="Search Spotify" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="any-chips" id="anyChips" aria-label="Quick searches"></div>
+      <div class="any-status mono small" id="anyStatus"></div>
+      <ol class="any-results" id="anyResults"></ol>
+    </section>
+
+    <!-- ========== SHELF: sleeves with vinyl sliding out ========== -->
+    <section class="shelf scene" id="shelf">
+      <div class="head">
+        <span class="mono idx">02 / ON THE SHELF</span>
+        <h2 class="display">Side A<br /><span class="accent">New &amp; rare</span></h2>
+        <div class="tabs" id="shelfTabs" role="tablist">
+          <button role="tab" aria-selected="true" data-f="all">All</button>
+          <button role="tab" aria-selected="false" data-f="new">New</button>
+          <button role="tab" aria-selected="false" data-f="featured">Featured</button>
+          <button role="tab" aria-selected="false" data-f="trending">Trending</button>
+          <button role="tab" aria-selected="false" data-f="recent">Recent</button>
+        </div>
+      </div>
+      <div class="sleeves" id="sleeves"></div>
+      <p class="mono small muted note">Demo albums with generated artwork · hover to pull the record out · click to play a demo tone</p>
+    </section>
+
+    <!-- ========== WHEEL: rotating ring of covers ========== -->
+    <section class="wheel scene" id="wheel">
+      <div class="wheel-stage" id="wheelStage">
+        <div class="wheel-ring" id="wheelRing"></div>
+        <div class="wheel-center">
+          <span class="mono small">NEW ARRIVALS</span>
+          <h3 id="wheelTitle">—</h3>
+          <p id="wheelArtist" class="muted">—</p>
+          <div class="wheel-nav"><button class="icon-btn" id="wheelPrev" aria-label="Previous album">←</button><button class="icon-btn" id="wheelPlay" aria-label="Play this album">▶</button><button class="icon-btn" id="wheelNext" aria-label="Next album">→</button></div>
+        </div>
+      </div>
+      <p class="mono small muted center">Drag or scroll to spin the wheel</p>
+    </section>
+
+    <!-- ========== FANNED 3D STACK ========== -->
+    <section class="fan scene" id="fan">
+      <div class="head center-head">
+        <span class="mono idx">03 / EXCLUSIVES</span>
+        <h2 class="display small-display">Rare editions</h2>
+      </div>
+      <div class="fan-stage" id="fanStage"></div>
+    </section>
+
+    <!-- ========== GENRES: big hover list ========== -->
+    <section class="genres scene" id="genres">
+      <div class="head">
+        <span class="mono idx">04 / FREQUENCIES</span>
+      </div>
+      <ul class="genre-list" id="genreList"></ul>
+      <div class="genre-float" id="genreFloat" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========== ARCHIVE BENTO: your favourites ========== -->
+    <section class="archive scene" id="archive">
+      <div class="archive-head">
+        <span class="mono">SOUND</span>
+        <h2 class="archive-title"><span>YOUR</span><span class="archive-disc"></span><span>FAVOURITES</span></h2>
+        <span class="mono">ARCHIVE</span>
+      </div>
+      <p class="lede center">Real artists you love. Tap one to search them on Spotify and play.</p>
+      <div class="bento" id="bento"></div>
+    </section>
+
+    <!-- ========== WHY SONORA: particle wave ========== -->
+    <section class="wave scene" id="wave">
+      <div class="head center-head"><span class="mono idx">05 / WHY SONORA</span><h2 class="display small-display">Feel the frequency</h2></div>
+      <div class="wave-stage">
+        <canvas id="waveCanvas" aria-hidden="true"></canvas>
+        <div class="callout" style="--x:8%;--y:18%"><b>Discover</b><span>Search every song, any language</span></div>
+        <div class="callout" style="--x:34%;--y:66%"><b>Collect</b><span>Build crates of what moves you</span></div>
+        <div class="callout" style="--x:62%;--y:14%"><b>Connect</b><span>Find people who hear what you hear</span></div>
+        <div class="callout" style="--x:80%;--y:62%"><b>Radar</b><span>Releases, gigs and stories</span></div>
+      </div>
+    </section>
+
+    <!-- ========== ARTIST CARD CAROUSEL ========== -->
+    <section class="cards scene" id="artists">
+      <div class="head center-head"><span class="mono idx">06 / ARTISTS</span><h2 class="display small-display">Meet the scene</h2></div>
+      <div class="card-stage" id="cardStage"></div>
+      <div class="card-nav"><button class="icon-btn" id="cardPrev" aria-label="Previous artist">←</button><span class="mono small" id="cardCount">01 / 05</span><button class="icon-btn" id="cardNext" aria-label="Next artist">→</button></div>
+      <p class="mono small muted center">Demo artists (fictional)</p>
+    </section>
+
+    <!-- ========== GLOBAL ========== -->
+    <section class="global scene" id="global">
+      <div class="global-copy">
+        <span class="mono idx">07 / GLOBAL FREQUENCY</span>
+        <h2 class="display">Music<br />everywhere</h2>
+        <ul class="city-list" id="cityList"></ul>
+        <p class="mono small muted">Demo communities · no real users or live activity</p>
+      </div>
+      <div class="globe-wrap"><canvas id="globe" role="img" aria-label="Globe with demo music communities"></canvas><div class="globe-card" id="globeCard"></div></div>
+    </section>
+
+    <!-- ========== RADAR: gradient strips ========== -->
+    <section class="radar scene" id="radar">
+      <div class="head center-head"><span class="mono idx">08 / MUSIC RADAR</span><h2 class="display small-display">News &amp; drops</h2></div>
+      <div class="strips" id="strips"></div>
+    </section>
+
+    <!-- ========== MY SOUND ========== -->
+    <section class="mysound scene" id="mysound">
+      <div class="head"><span class="mono idx">09 / MY SOUND</span><h2 class="display">Your crate</h2></div>
+      <div class="my-grid">
+        <div class="panel profile">
+          <div class="profile-avatar" aria-hidden="true"></div>
+          <p class="mono small muted">DEMO PROFILE · saved in this browser</p>
+          <h3 contenteditable="true" spellcheck="false" id="profileName" title="Click to edit">your_name</h3>
+          <p contenteditable="true" spellcheck="false" id="profileBio" class="muted" title="Click to edit">Click to write a one-line bio about your sound.</p>
+        </div>
+        <div class="panel crate"><div class="panel-head"><h3>Crate</h3><button class="text-btn" id="clearCrate">Clear</button></div><ul class="crate-list" id="crateList"></ul></div>
+        <div class="panel spotify-card">
+          <p class="mono small">SPOTIFY</p>
+          <h3>Your library, here.</h3>
+          <div id="spotifyState"><p class="muted">Sign in on Spotify's own page. SONORA never sees your password.</p></div>
+          <button class="btn btn-ghost" id="spotifyBtn2">Connect Spotify</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <canvas class="terrain" id="terrain" aria-hidden="true"></canvas>
+    <div class="footer-word" id="footerWord" data-brand>SONORA</div>
+    <div class="footer-cols">
+      <div><p class="mono small">Explore</p><a href="#play">Play anything</a><a href="#shelf">Shelf</a><a href="#genres">Genres</a><a href="#radar">Radar</a></div>
+      <div><p class="mono small">SONORA</p><a href="#hero">About</a><span class="muted">Contact · coming soon</span><span class="muted">Privacy · coming soon</span><span class="muted">Terms · coming soon</span></div>
+      <div><p class="mono small">Social</p><span class="muted">Instagram · not set up</span><span class="muted">YouTube · not set up</span></div>
+    </div>
+    <p class="mono small muted">Prototype v2 · demo content + live Spotify search · built by saniya</p>
+  </footer>
+
+  <!-- ========== SEARCH OVERLAY (site) ========== -->
+  <div class="search-overlay" id="searchOverlay" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-box"><input id="searchInput" type="search" placeholder="Search SONORA…" autocomplete="off" /><button class="icon-btn" id="closeSearch" aria-label="Close search">✕</button></div>
+    <ul class="search-results" id="searchResults"></ul>
+    <p class="mono small muted">Searches this site · for every song use “Play anything” · Esc to close</p>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========== PLAYER ========== -->
+  <aside class="player" id="player" aria-label="Music player">
+    <div class="player-mini">
+      <div class="p-art" id="pArt"></div>
+      <div class="p-info"><strong id="pTitle">—</strong><span id="pArtist">—</span></div>
+      <button class="p-btn play" id="pPlay" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" width="18" height="18"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="p-btn" id="pExpand" aria-label="Expand player" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
+    </div>
+    <div class="player-full">
+      <div class="p-art big" id="pArtBig"></div>
+      <canvas class="p-viz" id="pViz" aria-hidden="true"></canvas>
+      <div class="p-progress"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="100" value="0" aria-label="Seek" /><span id="pDur">0:30</span></div>
+      <div class="p-controls">
+        <button class="p-btn" id="pPrev" aria-label="Previous">⏮</button>
+        <button class="p-btn" id="pPlay2" aria-label="Play or pause">⏯</button>
+        <button class="p-btn" id="pNext" aria-label="Next">⏭</button>
+        <label class="p-vol">🔈<input type="range" id="pVol" min="0" max="100" value="60" aria-label="Volume" /></label>
+      </div>
+      <div class="p-actions"><button class="text-btn" id="pSave">+ Crate</button><button class="text-btn" id="pQueueBtn" aria-expanded="false">Queue</button><button class="text-btn" id="pSpotify">Find on Spotify</button></div>
+      <ol class="p-queue" id="pQueue" hidden></ol>
+      <div class="sp-embed" id="spEmbed" hidden><div id="spEmbedFrame"></div></div>
+      <p class="mono small muted p-note">Demo tones are generated in your browser. Songs you pick in “Play anything” play through Spotify.</p>
+    </div>
+  </aside>
+
+  <!-- All JavaScript is loaded through one entry file (Vite bundles it for production) -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
